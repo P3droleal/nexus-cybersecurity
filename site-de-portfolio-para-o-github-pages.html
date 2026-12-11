@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Nexus Cybersecurity — Suporte de TI, segurança digital, testes de QA e planilhas para pequenas empresas." />
+    <link rel="icon" href="data:," />
+    <title>Nexus Cybersecurity — Suporte de TI &amp; Segurança Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef1f5;
+        --bg-soft: #e3e8ee;
+        --surface: #ffffff;
+        --surface-2: #f6f8fa;
+        --ink: #101826;
+        --ink-2: #3d4a5c;
+        --ink-3: #68788c;
+        --line: #d3dbe4;
+        --accent: #0a7d5c;
+        --accent-strong: #065f46;
+        --accent-soft: #d9f2e7;
+        --amber: #b45309;
+        --amber-soft: #fdeeda;
+        --red: #b3261e;
+        --red-soft: #fbe7e5;
+        --code-bg: #0d1522;
+        --code-ink: #d7e3f2;
+        --code-dim: #7e93ad;
+        --code-green: #4ade80;
+        --shadow: 0 10px 30px rgba(16, 24, 38, .08);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a101c;
+          --bg-soft: #0e1626;
+          --surface: #111b2d;
+          --surface-2: #0d1524;
+          --ink: #eef3f9;
+          --ink-2: #b9c6d6;
+          --ink-3: #8496ab;
+          --line: #24334a;
+          --accent: #2fce9d;
+          --accent-strong: #5eeab8;
+          --accent-soft: #0f2e26;
+          --amber: #f2b04e;
+          --amber-soft: #33260f;
+          --red: #ff8a80;
+          --red-soft: #3a1714;
+          --code-bg: #060b14;
+          --code-ink: #d7e3f2;
+          --code-dim: #7186a0;
+          --code-green: #4ade80;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Sora", "Archivo", sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--accent-strong); }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner { display: flex; align-items: center; gap: 18px; min-height: 60px; }
+      .brand { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .nav-links { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+      .nav-links a {
+        color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 600;
+        padding: 8px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--bg-soft); }
+      @media (max-width: 720px) {
+        .nav-links a { padding: 8px 7px; font-size: 14px; }
+        .nav-links a.hide-sm { display: none; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding-top: 64px; padding-bottom: 48px; }
+      .status {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: var(--accent-soft); color: var(--accent-strong);
+        font-size: 14px; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+      }
+      .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); animation: pulse 2.2s infinite; }
+      @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; margin: 22px 0 6px; }
+      .hero h1 .hl { color: var(--accent); }
+      .hero .role { font-family: "JetBrains Mono", monospace; font-size: clamp(.95rem, 2.6vw, 1.1rem); color: var(--ink-2); }
+      .hero .role b { color: var(--ink); }
+      .hero .lead { max-width: 640px; font-size: 1.13rem; color: var(--ink-2); margin-top: 20px; }
+      .hero .lead b { color: var(--ink); }
+      .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+        padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 16px;
+        text-decoration: none; border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #04150e; } }
+      .btn-primary:hover { background: var(--accent-strong); color: #fff; }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .hero-facts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+      .fact {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px 16px; font-size: 14.5px; color: var(--ink-2); box-shadow: var(--shadow);
+      }
+      .fact b { color: var(--ink); display: block; font-size: 15.5px; }
+
+      /* ---------- sections ---------- */
+      section.wrap { padding-top: 52px; padding-bottom: 8px; }
+      .sec-head { max-width: 680px; margin-bottom: 30px; }
+      .sec-head .tag { font-family: "JetBrains Mono", monospace; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+      .sec-head h2 { font-size: clamp(1.6rem, 4.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.015em; margin: 8px 0 10px; }
+      .sec-head p { color: var(--ink-2); font-size: 1.05rem; }
+
+      /* ---------- services ---------- */
+      .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .svc-grid { grid-template-columns: 1fr; } }
+      .svc {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; box-shadow: var(--shadow);
+      }
+      .svc-top { display: flex; align-items: flex-start; gap: 14px; }
+      .svc-ico {
+        flex: none; width: 46px; height: 46px; border-radius: 12px;
+        background: var(--accent-soft); color: var(--accent-strong);
+        display: grid; place-items: center;
+      }
+      .svc-ico svg { width: 24px; height: 24px; }
+      .svc h3 { font-size: 1.18rem; font-weight: 700; }
+      .svc .price-line { font-family: "JetBrains Mono", monospace; font-size: 13.5px; color: var(--accent-strong); font-weight: 600; margin-top: 3px; }
+      .svc .what { color: var(--ink-2); margin-top: 14px; font-size: 15.5px; }
+      .svc .gets { margin-top: 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+      .svc .gets h4 { margin: 0 0 8px; font-size: 13px; font-family: "JetBrains Mono", monospace; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+      .svc .gets ul { margin: 0; padding: 0; list-style: none; }
+      .svc .gets li { font-size: 15px; color: var(--ink-2); padding: 3px 0 3px 24px; position: relative; }
+      .svc .gets li::before { content: "✓"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+
+      /* ---------- process ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .step .num { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 600; color: var(--accent); }
+      .step h3 { font-size: 1.02rem; margin: 8px 0 6px; }
+      .step p { font-size: 14.5px; color: var(--ink-2); }
+
+      /* ---------- pricing ---------- */
+      .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+      @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; } }
+      .pack {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 26px; display: flex; flex-direction: column; box-shadow: var(--shadow);
+      }
+      .pack.featured { border: 2px solid var(--accent); position: relative; }
+      .pack .badge {
+        position: absolute; top: -13px; left: 26px; background: var(--accent); color: #fff;
+        font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+      }
+      @media (prefers-color-scheme: dark) { .pack .badge { color: #04150e; } }
+      .pack h3 { font-size: 1.1rem; }
+      .pack .for { color: var(--ink-3); font-size: 14.5px; margin-top: 4px; }
+      .pack .value { margin: 18px 0 4px; font-family: "Sora", sans-serif; }
+      .pack .value .cur { font-size: 1.1rem; font-weight: 600; color: var(--ink-2); vertical-align: top; }
+      .pack .value .num { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; }
+      .pack .value .per { color: var(--ink-3); font-size: 15px; }
+      .pack ul { list-style: none; margin: 16px 0 24px; padding: 16px 0 0; border-top: 1px solid var(--line); }
+      .pack li { font-size: 15px; color: var(--ink-2); padding: 4px 0 4px 24px; position: relative; }
+      .pack li::before { content: "✓"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+      .pack .btn { margin-top: auto; justify-content: center; }
+      .price-note { color: var(--ink-3); font-size: 14.5px; margin-top: 16px; text-align: center; }
+
+      /* ---------- projects ---------- */
+      .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .proj-grid { grid-template-columns: 1fr; } }
+      .proj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+      .proj-body { padding: 22px 24px 24px; }
+      .proj h3 { font-size: 1.12rem; }
+      .proj p { color: var(--ink-2); font-size: 15px; margin-top: 8px; }
+      .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+      .tags span { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; background: var(--bg-soft); color: var(--ink-2); padding: 4px 9px; border-radius: 6px; }
+      .fiction {
+        display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700;
+        background: var(--amber-soft); color: var(--amber); padding: 4px 10px; border-radius: 6px;
+      }
+      /* mini spreadsheet preview */
+      .sheet { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 18px; }
+      .sheet-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+      .sheet-tabs span { font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 7px 7px 0 0; background: var(--bg-soft); color: var(--ink-3); }
+      .sheet-tabs span.on { background: var(--accent); color: #fff; }
+      .sheet table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); border-radius: 8px; overflow: hidden; }
+      .sheet td, .sheet th { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+      .sheet tr:last-child td { border-bottom: none; }
+      .sheet .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 13.5px; }
+      .sheet tr.total td { font-weight: 700; background: var(--accent-soft); color: var(--accent-strong); }
+      /* checklist preview */
+      .check-preview { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 18px; }
+      .check-preview ul { list-style: none; margin: 0; padding: 0; }
+      .check-preview li {
+        display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--ink-2);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; margin-bottom: 8px;
+      }
+      .check-preview li:last-child { margin-bottom: 0; }
+      .box { flex: none; width: 18px; height: 18px; border-radius: 5px; margin-top: 2px; border: 2px solid var(--accent); display: grid; place-items: center; color: var(--accent); font-size: 12px; font-weight: 800; }
+      /* report preview */
+      .report-preview { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 18px; display: grid; gap: 8px; }
+      .finding { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; font-size: 14.5px; color: var(--ink-2); }
+      .sev { flex: none; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px; }
+      .sev.crit { background: var(--red-soft); color: var(--red); }
+      .sev.imp { background: var(--amber-soft); color: var(--amber); }
+      .sev.fine { background: var(--accent-soft); color: var(--accent-strong); }
+      /* qa preview */
+      .qa-preview { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 18px; display: grid; gap: 8px; }
+      .qa-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; font-size: 14.5px; color: var(--ink-2); gap: 10px; }
+      .qa-row .st { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; flex: none; }
+      .qa-row .ok { color: var(--accent-strong); }
+      .qa-row .warn { color: var(--amber); }
+
+      /* ---------- github ideas ---------- */
+      .idea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .idea-grid { grid-template-columns: 1fr; } }
+      .idea {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      }
+      .idea.featured { border: 2px solid var(--accent); }
+      .idea-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .idea h3 { font-size: 1.12rem; line-height: 1.3; }
+      .idea .level {
+        flex: none; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700;
+        padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+      }
+      .level.easy { background: var(--accent-soft); color: var(--accent-strong); }
+      .level.mid { background: var(--amber-soft); color: var(--amber); }
+      .idea .desc { color: var(--ink-2); font-size: 15px; margin-top: 10px; }
+      .idea .shows { margin-top: 14px; font-size: 14.5px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+      .idea .shows b { color: var(--ink); display: block; font-size: 12.5px; font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; color: var(--ink-3); }
+      .idea .steps-mini { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+      .idea .steps-mini li { padding: 2px 0; }
+      .idea .tags { margin-top: auto; padding-top: 16px; }
+      .readme-box { margin-top: 22px; }
+      .readme-box .terminal pre { max-height: 520px; overflow: auto; }
+      .readme-intro { color: var(--ink-2); font-size: 15.5px; margin-bottom: 4px; }
+      .readme-intro b { color: var(--ink); }
+
+      /* ---------- skills ---------- */
+      .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 860px) { .skill-groups { grid-template-columns: 1fr; } }
+      .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .skill-group h3 { font-size: 1rem; margin-bottom: 14px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chips span { font-size: 14px; font-weight: 600; background: var(--bg-soft); color: var(--ink-2); border-radius: 999px; padding: 6px 13px; }
+
+      /* ---------- about ---------- */
+      .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+      .about-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+      .about-card p { color: var(--ink-2); margin-bottom: 14px; }
+      .about-card p:last-child { margin-bottom: 0; }
+      .about-card b { color: var(--ink); }
+      .about-side { display: grid; gap: 12px; align-content: start; }
+      .mini-fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+      .mini-fact .k { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+      .mini-fact .v { font-weight: 700; margin-top: 3px; font-size: 15.5px; }
+
+      /* ---------- github guide ---------- */
+      .guide { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+      .guide ol { margin: 0; padding: 0; list-style: none; counter-reset: g; display: grid; gap: 0; }
+      .guide li { counter-increment: g; display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+      .guide li:last-of-type { border-bottom: none; }
+      .guide li::before {
+        content: counter(g); flex: none; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent-strong); font-family: "JetBrains Mono", monospace;
+        font-weight: 600; display: grid; place-items: center; font-size: 15px;
+      }
+      .guide li h3 { font-size: 1rem; margin-bottom: 3px; }
+      .guide li p { color: var(--ink-2); font-size: 15px; }
+      .guide code, .inline-code { font-family: "JetBrains Mono", monospace; font-size: .88em; background: var(--bg-soft); padding: 1px 6px; border-radius: 5px; color: var(--accent-strong); }
+      .terminal { background: var(--code-bg); border-radius: 12px; margin-top: 20px; overflow: hidden; }
+      .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .terminal-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .terminal-bar .t { margin-left: 8px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--code-dim); }
+      .copy-btn {
+        margin-left: auto; background: rgba(255,255,255,.08); color: var(--code-ink); border: 1px solid rgba(255,255,255,.14);
+        border-radius: 8px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 600;
+        padding: 6px 12px; cursor: pointer; min-height: 36px;
+      }
+      .copy-btn:hover { background: rgba(255,255,255,.16); }
+      .terminal pre { margin: 0; padding: 18px; overflow-x: auto; }
+      .terminal code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.75; color: var(--code-ink); background: none; padding: 0; }
+      .terminal .c { color: var(--code-dim); }
+      .terminal .g { color: var(--code-green); }
+      .guide .alt { margin-top: 18px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 15px; color: var(--ink-2); }
+      .guide .alt b { color: var(--ink); }
+
+      /* ---------- faq ---------- */
+      .faq { display: grid; gap: 10px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+      .faq summary {
+        cursor: pointer; font-weight: 700; font-size: 16px; padding: 16px 20px; list-style: none;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--accent); flex: none; }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq .a { padding: 0 20px 18px; color: var(--ink-2); font-size: 15.5px; }
+
+      /* ---------- contact / footer ---------- */
+      .contact {
+        margin-top: 56px; background: var(--code-bg); border-radius: 20px; padding: 40px 32px; color: var(--code-ink);
+        text-align: center;
+      }
+      .contact h2 { color: #fff; font-size: clamp(1.5rem, 4.5vw, 2.1rem); }
+      .contact p { color: #a9bcd4; max-width: 520px; margin: 12px auto 0; }
+      .contact .cta-row { justify-content: center; }
+      .contact .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+      .contact .btn-ghost:hover { border-color: var(--code-green); color: var(--code-green); }
+      footer.wrap { padding-top: 30px; padding-bottom: 10px; text-align: center; color: var(--ink-3); font-size: 14px; }
+      footer .mono { font-size: 13px; }
+    </style>
+  </head>
+  <body>
+
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#topo">Nexus<span> Cybersecurity</span></a>
+        <div class="nav-links">
+          <a href="#servicos">Serviços</a>
+          <a href="#pacotes">Pacotes</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#ideias">Ideias no GitHub</a>
+          <a href="#sobre" class="hide-sm">Sobre</a>
+          <a href="#publicar" class="hide-sm">GitHub Pages</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero wrap" id="topo">
+      <span class="status"><span class="dot"></span> Disponível para trabalhos remotos</span>
+      <h1>Suporte de TI e <span class="hl">segurança digital</span> sem complicação.</h1>
+      <p class="role">$ nexus-cybersecurity → <b>Nexus Cybersecurity</b> · por <b>Pedro Leal</b> · Analista de Sistemas Pleno</p>
+      <p class="lead">Ajudo pequenas empresas e empreendedores a <b>proteger sites e plataformas</b>, organizar acessos e senhas, manter o suporte de TI em dia e testar sistemas antes do lançamento — tudo explicado em <b>português claro</b>, sem termo técnico desnecessário.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pacotes">Ver pacotes e preços</a>
+        <a class="btn btn-ghost" href="#projetos">Ver projetos de exemplo</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>Atendimento 100% remoto</b>para todo o Brasil</div>
+        <div class="fact"><b>Relatório em linguagem simples</b>o que corrigir, por ordem de urgência</div>
+        <div class="fact"><b>Contratação pelas plataformas</b>Workana e 99Freelas, com pagamento protegido</div>
+      </div>
+    </header>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="wrap" id="servicos">
+      <div class="sec-head">
+        <span class="tag">// serviços</span>
+        <h2>O que eu faço — explicado passo a passo</h2>
+        <p>Cada serviço abaixo diz exatamente o que é, o que você recebe no final e em quanto tempo. Sem surpresa e sem letra miúda.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc">
+          <div class="svc-top">
+            <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div>
+              <h3>Revisão de segurança de sites e plataformas</h3>
+              <p class="price-line">a partir de R$ 149 · 2 a 4 dias</p>
+            </div>
+          </div>
+          <p class="what">Eu examino seu site, loja ou plataforma procurando os pontos por onde um golpe ou vazamento poderia acontecer: senhas fracas, acessos de ex-funcionários, páginas e arquivos expostos sem querer e formulários sem proteção.</p>
+          <div class="gets">
+            <h4>Você recebe</h4>
+            <ul>
+              <li>Relatório simples com o que está ok e o que está em risco</li>
+              <li>Correções ordenadas: crítico, importante e ajuste fino</li>
+              <li>Checklist para manter tudo protegido depois</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></div>
+            <div>
+              <h3>Suporte de TI e Microsoft 365</h3>
+              <p class="price-line">planos mensais · atendimento remoto</p>
+            </div>
+          </div>
+          <p class="what">O suporte do dia a dia da sua equipe: criação de usuários e e-mails, troca de senhas, permissões de acesso, Outlook, Teams, OneDrive, Windows, antivírus e backup. Sua equipe chama, eu resolvo e deixo registrado o que foi feito.</p>
+          <div class="gets">
+            <h4>Você recebe</h4>
+            <ul>
+              <li>Atendimento remoto para toda a equipe</li>
+              <li>Lista organizada de usuários, acessos e senhas mestras</li>
+              <li>Resumo do que foi resolvido em cada atendimento</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 4 10 4-10"/><path d="M12 12v10"/><circle cx="12" cy="12" r="0"/><path d="M5 22h14"/><path d="M3.5 9.5 2 12l1.5 2.5M20.5 9.5 22 12l-1.5 2.5" opacity="0"/><path d="M9 3.5C7 5 5.5 7 4.6 9M15 3.5c2 1.5 3.5 3.5 4.4 5.5"/></svg></div>
+            <div>
+              <h3>Testes de QA antes do lançamento</h3>
+              <p class="price-line">a partir de R$ 197 · 3 a 5 dias</p>
+            </div>
+          </div>
+          <p class="what">Antes de lançar, eu uso seu site ou aplicativo como um cliente de verdade: cadastro, login, compras, pagamentos e formulários. Registro cada erro que encontro, com print e explicação de como reproduzir, para sua equipe corrigir antes que o público veja.</p>
+          <div class="gets">
+            <h4>Você recebe</h4>
+            <ul>
+              <li>Lista de erros com print e passo a passo de cada um</li>
+              <li>Erros separados por gravidade: trava tudo, atrapalha, detalhe</li>
+              <li>Reteste depois das correções, para confirmar o conserto</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+            <div>
+              <h3>Planilhas, dados e automação</h3>
+              <p class="price-line">a partir de R$ 149 · 2 a 3 dias</p>
+            </div>
+          </div>
+          <p class="what">Organizo os dados bagunçados da sua empresa: cruzo listas em Excel ou Google Planilhas, marco duplicados e divergências, monto controles financeiros e automatizo tarefas repetitivas com formulários e Apps Script.</p>
+          <div class="gets">
+            <h4>Você recebe</h4>
+            <ul>
+              <li>Planilha final organizada e conferida</li>
+              <li>Resumo do que foi corrigido ou encontrado duplicado</li>
+              <li>Passo a passo curto de como usar no dia a dia</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= COMO EU TRABALHO ================= -->
+    <section class="wrap" id="processo">
+      <div class="sec-head">
+        <span class="tag">// como funciona</span>
+        <h2>Do primeiro contato à entrega, em 4 passos</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Conversa</h3><p>Você me conta o problema pela plataforma (Workana ou 99Freelas). Eu respondo com o que dá para fazer, prazo e preço fechado.</p></div>
+        <div class="step"><span class="num">02</span><h3>Diagnóstico</h3><p>Com o acesso combinado, eu examino o site, sistema ou planilha e mapeio tudo que precisa de atenção.</p></div>
+        <div class="step"><span class="num">03</span><h3>Execução</h3><p>Faço o trabalho combinado e te mantenho atualizado. Nada é alterado sem você saber antes.</p></div>
+        <div class="step"><span class="num">04</span><h3>Entrega</h3><p>Você recebe o relatório ou arquivo final, explicado item por item, com as recomendações para manter tudo em ordem.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= PACOTES ================= -->
+    <section class="wrap" id="pacotes">
+      <div class="sec-head">
+        <span class="tag">// pacotes e preços</span>
+        <h2>Preço fechado, antes de começar</h2>
+        <p>Você sabe quanto vai pagar antes de eu começar. A contratação é feita pela Workana ou pela 99Freelas, e o pagamento só é liberado quando você aprova a entrega.</p>
+      </div>
+      <div class="price-grid">
+        <article class="pack">
+          <h3>Essencial</h3>
+          <p class="for">Para quem quer uma primeira checagem rápida</p>
+          <p class="value"><span class="cur">R$</span> <span class="num">149</span></p>
+          <ul>
+            <li>Checklist de segurança completo aplicado ao seu site ou empresa</li>
+            <li>Revisão de acessos, usuários e senhas</li>
+            <li>Verificação de backup e antivírus</li>
+            <li>Resumo com os pontos mais urgentes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contato">Quero este pacote</a>
+        </article>
+
+        <article class="pack featured">
+          <span class="badge">Mais pedido</span>
+          <h3>Completo</h3>
+          <p class="for">Revisão profunda, com relatório e plano de correção</p>
+          <p class="value"><span class="cur">R$</span> <span class="num">297</span></p>
+          <ul>
+            <li>Tudo do pacote Essencial</li>
+            <li>Revisão detalhada de exposição de dados e formulários</li>
+            <li>Relatório completo por ordem de urgência</li>
+            <li>Orientação para corrigir cada ponto encontrado</li>
+            <li>Checklist de manutenção para os próximos meses</li>
+          </ul>
+          <a class="btn btn-primary" href="#contato">Quero este pacote</a>
+        </article>
+
+        <article class="pack">
+          <h3>Sob medida</h3>
+          <p class="for">Suporte recorrente ou projeto específico</p>
+          <p class="value"><span class="per">a partir de</span> <span class="cur">R$</span> <span class="num">197</span></p>
+          <ul>
+            <li>Suporte de TI mensal para sua equipe</li>
+            <li>Testes de QA de um lançamento</li>
+            <li>Organização e automação de planilhas</li>
+            <li>Escopo e preço combinados antes de começar</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contato">Pedir um orçamento</a>
+        </article>
+      </div>
+      <p class="price-note">Valores de referência para projetos padrão. Projetos maiores recebem orçamento fechado antes do início — sem cobrança surpresa.</p>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="wrap" id="projetos">
+      <div class="sec-head">
+        <span class="tag">// portfólio</span>
+        <h2>Projetos e exemplos de entrega</h2>
+        <p>Amostras do formato que você recebe ao contratar: organizado, explicado e pronto para usar.</p>
+      </div>
+
+      <div class="proj-grid">
+        <article class="proj">
+          <div class="sheet">
+            <div class="sheet-tabs"><span class="on">Resumo</span><span>Movimentações</span><span>Por categoria</span></div>
+            <table>
+              <tr><td>Receita do mês</td><td class="r">R$ 7.880,00</td></tr>
+              <tr><td>Despesas do mês</td><td class="r">R$ 3.670,40</td></tr>
+              <tr class="total"><td>Resultado</td><td class="r">R$ 4.209,60</td></tr>
+            </table>
+          </div>
+          <div class="proj-body">
+            <h3>Planilha de controle financeiro</h3>
+            <p>Modelo com três abas — Resumo, Movimentações e Por categoria — que mostra entradas, saídas e resultado do mês num relance. Serve de base para o controle de qualquer pequeno negócio.</p>
+            <span class="fiction">Exemplo demonstrativo — dados fictícios (“Loja Exemplo”)</span>
+            <div class="tags"><span>Excel</span><span>Google Planilhas</span><span>Finanças</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="check-preview">
+            <ul>
+              <li><span class="box">✓</span> Senhas fortes e diferentes para cada sistema</li>
+              <li><span class="box">✓</span> Verificação em duas etapas ativada nos e-mails</li>
+              <li><span class="box">✓</span> Acessos de ex-funcionários removidos</li>
+              <li><span class="box">✓</span> Backup testado — não só agendado</li>
+              <li><span class="box"></span> Equipe orientada a reconhecer phishing</li>
+            </ul>
+          </div>
+          <div class="proj-body">
+            <h3>Checklist de segurança digital</h3>
+            <p>Lista de verificação que aplico em pequenas empresas: senhas, acessos, backup, antivírus e os golpes mais comuns. Cada item vem com a explicação do porquê ele importa e como corrigir.</p>
+            <div class="tags"><span>Segurança</span><span>Boas práticas</span><span>Pequenas empresas</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="report-preview">
+            <div class="finding"><span class="sev crit">CRÍTICO</span> Senha de administrador igual à de 3 outros sistemas</div>
+            <div class="finding"><span class="sev imp">IMPORTANTE</span> Página de arquivos acessível sem login</div>
+            <div class="finding"><span class="sev imp">IMPORTANTE</span> Conta de ex-funcionário ainda ativa</div>
+            <div class="finding"><span class="sev fine">AJUSTE FINO</span> Formulário de contato sem proteção contra spam</div>
+          </div>
+          <div class="proj-body">
+            <h3>Relatório de revisão de segurança</h3>
+            <p>O formato de relatório que entrego nas revisões: cada problema encontrado, classificado por urgência e com a orientação de correção — para você ou sua equipe resolverem sem depender de mim.</p>
+            <div class="tags"><span>Auditoria</span><span>Relatório</span><span>Acessos e permissões</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="qa-preview">
+            <div class="qa-row"><span>Fluxo de cadastro completo</span><span class="st ok">APROVADO</span></div>
+            <div class="qa-row"><span>Recuperação de senha por e-mail</span><span class="st ok">APROVADO</span></div>
+            <div class="qa-row"><span>Pagamento com cartão salvo</span><span class="st warn">1 ERRO ENCONTRADO</span></div>
+            <div class="qa-row"><span>Formulário no celular (tela pequena)</span><span class="st ok">APROVADO</span></div>
+          </div>
+          <div class="proj-body">
+            <h3>Testes de QA de plataforma</h3>
+            <p>Modelo de roteiro de testes: cada fluxo importante do sistema é testado como um cliente real, e o resultado sai em uma lista simples de aprovado / com erro, com prints dos problemas.</p>
+            <div class="tags"><span>QA</span><span>Testes manuais</span><span>Pré-lançamento</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= IDEIAS DE PROJETOS NO GITHUB ================= -->
+    <section class="wrap" id="ideias">
+      <div class="sec-head">
+        <span class="tag">// projetos no github</span>
+        <h2>Como fazer um projeto bem legal no GitHub</h2>
+        <p>Um projeto legal no GitHub não precisa ser gigante. Ele precisa resolver <b>um problema real</b>, ser fácil de entender em 30 segundos e mostrar o que você sabe fazer. Abaixo estão 6 ideias pensadas para o seu trabalho — suporte de TI e segurança digital — em ordem do mais simples para o mais completo. Comece pela primeira.</p>
+      </div>
+
+      <div class="idea-grid">
+        <article class="idea featured">
+          <div class="idea-top">
+            <h3>1. Checklist interativo de segurança digital</h3>
+            <span class="level easy">Iniciante · comece por aqui</span>
+          </div>
+          <p class="desc">Transforme o checklist que você já entrega para clientes em uma página web: a pessoa marca os itens que já fez (senhas fortes, verificação em duas etapas, backup testado, acessos revisados) e vê na hora o que ainda falta corrigir.</p>
+          <div class="shows"><b>O que ele mostra sobre você</b>Que você sabe transformar um serviço real em produto digital — é o seu trabalho de segurança virando uma ferramenta que qualquer pequeno empresário pode usar sozinho.</div>
+          <ol class="steps-mini">
+            <li>Crie o repositório <span class="inline-code">checklist-seguranca</span> no GitHub</li>
+            <li>Monte um <span class="inline-code">index.html</span> com a lista de itens do seu checklist</li>
+            <li>Adicione uma barra de progresso simples com JavaScript</li>
+            <li>Ative o GitHub Pages e compartilhe o link com clientes</li>
+          </ol>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+        </article>
+
+        <article class="idea">
+          <div class="idea-top">
+            <h3>2. Gerador de senhas fortes</h3>
+            <span class="level easy">Iniciante</span>
+          </div>
+          <p class="desc">Uma página simples onde a pessoa escolhe o tamanho da senha e clica em um botão para gerar uma senha aleatória e segura, com botão de copiar. Pequeno, útil e fácil de terminar em um fim de semana.</p>
+          <div class="shows"><b>O que ele mostra sobre você</b>Que você entende de boas práticas de senha — justamente o que você orienta os clientes a fazer no dia a dia.</div>
+          <ol class="steps-mini">
+            <li>Crie o repositório <span class="inline-code">gerador-de-senhas</span></li>
+            <li>Monte a tela com um campo de tamanho e um botão “Gerar”</li>
+            <li>Use JavaScript para montar a senha com letras, números e símbolos</li>
+            <li>Adicione o botão “Copiar” e publique no GitHub Pages</li>
+          </ol>
+          <div class="tags"><span>HTML</span><span>JavaScript</span><span>Segurança</span></div>
+        </article>
+
+        <article class="idea">
+          <div class="idea-top">
+            <h3>3. Planilha de controle financeiro (modelo)</h3>
+            <span class="level easy">Iniciante</span>
+          </div>
+          <p class="desc">Publique a sua planilha modelo — Resumo, Movimentações e Por categoria — com dados fictícios da “Loja Exemplo”, junto com um README explicando como usar cada aba. É o projeto perfeito para mostrar seu trabalho com dados.</p>
+          <div class="shows"><b>O que ele mostra sobre você</b>Organização, domínio de planilhas e cuidado em explicar — e já deixa claro que os dados são de exemplo, não de um cliente real.</div>
+          <ol class="steps-mini">
+            <li>Crie o repositório <span class="inline-code">controle-financeiro-planilha</span></li>
+            <li>Envie o arquivo <span class="inline-code">.xlsx</span> e um print da aba Resumo</li>
+            <li>Escreva no README o que cada aba faz, passo a passo</li>
+            <li>Deixe o aviso visível: “dados fictícios, apenas modelo”</li>
+          </ol>
+          <div class="tags"><span>Excel</span><span>Google Planilhas</span><span>README</span></div>
+        </article>
+
+        <article class="idea">
+          <div class="idea-top">
+            <h3>4. Roteiro de testes de QA com casos de exemplo</h3>
+            <span class="level mid">Intermediário</span>
+          </div>
+          <p class="desc">Um repositório só com documentos de teste: casos de teste de cadastro, login, recuperação de senha e pagamento, cada um com passo a passo, resultado esperado e espaço para print do erro.</p>
+          <div class="shows"><b>O que ele mostra sobre você</b>Que você testa de forma organizada, como um profissional de QA — ideal para anexar nas propostas de teste da 99Freelas e da Workana.</div>
+          <ol class="steps-mini">
+            <li>Crie o repositório <span class="inline-code">roteiros-de-qa</span></li>
+            <li>Monte uma tabela para cada fluxo: passos, esperado, resultado</li>
+            <li>Inclua 1 exemplo preenchido de cada fluxo principal</li>
+            <li>Explique no README como você usa o roteiro num projeto real</li>
+          </ol>
+          <div class="tags"><span>QA</span><span>Markdown</span><span>Documentação</span></div>
+        </article>
+
+        <article class="idea">
+          <div class="idea-top">
+            <h3>5. Guia anti-golpes para pequenas empresas</h3>
+            <span class="level easy">Iniciante</span>
+          </div>
+          <p class="desc">Uma página (ou um README bem feito) explicando em português simples os golpes mais comuns — phishing, boleto falso, WhatsApp clonado — como reconhecer cada um e o que fazer se cair. Conteúdo que ajuda de verdade e que clientes adoram compartilhar.</p>
+          <div class="shows"><b>O que ele mostra sobre você</b>Autoridade no assunto e didática: você não só resolve o problema, você ensina o cliente a não cair nele de novo.</div>
+          <ol class="steps-mini">
+            <li>Crie o repositório <span class="inline-code">guia-anti-golpes</span></li>
+            <li>Liste 5 golpes comuns, com exemplo de mensagem falsa</li>
+            <li>Para cada um: como reconhecer e o que fazer</li>
+            <li>Publique como página no GitHub Pages ou como README</li>
+          </ol>
+          <div class="tags"><span>Conteúdo</span><span>Segurança</span><span>GitHub Pages</span></div>
+        </article>
+
+        <article class="idea">
+          <div class="idea-top">
+            <h3>6. Este portfólio — Nexus Cybersecurity</h3>
+            <span class="level mid">Intermediário</span>
+          </div>
+          <p class="desc">O próprio site que você está lendo agora. Um único <span class="inline-code">index.html</span> com serviços, pacotes, projetos e contato, publicado de graça no GitHub Pages. É a vitrine que reúne todos os outros projetos.</p>
+          <div class="shows"><b>O que ele mostra sobre você</b>Que você entrega um site completo, responsivo e no ar — e serve de link principal para colocar na Workana, na 99Freelas e no Instagram.</div>
+          <ol class="steps-mini">
+            <li>Crie o repositório <span class="inline-code">nexus-cybersecurity</span></li>
+            <li>Envie este <span class="inline-code">index.html</span> para a raiz do repositório</li>
+            <li>Ative em Settings → Pages, branch <span class="inline-code">main</span></li>
+            <li>Use o endereço <span class="inline-code">seu-usuario.github.io/nexus-cybersecurity</span> nas propostas</li>
+          </ol>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>Portfólio</span><span>GitHub Pages</span></div>
+        </article>
+      </div>
+
+      <div class="readme-box">
+        <p class="readme-intro"><b>Bônus — um README de perfil, pronto para copiar.</b> No GitHub, crie um repositório com o <b>mesmo nome do seu usuário</b> e cole o texto abaixo no arquivo <span class="inline-code">README.md</span> dele. É esse texto que aparece na página inicial do seu perfil do GitHub, logo abaixo da foto e da biografia — aqui, ele apresenta a <b>Nexus Cybersecurity</b> e o seu responsável, <b>Pedro Leal</b>.</p>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+            <span class="t">README.md — perfil do GitHub</span>
+            <button class="copy-btn" type="button" data-copy="readme-md">Copiar README</button>
+          </div>
+          <pre><code id="readme-md"># Nexus Cybersecurity
+
+por **Pedro Leal** · Analista de Sistemas Pleno
+
+**Suporte de TI e Segurança Digital** para pequenas empresas
+Ajudo pequenas empresas a trabalhar sem travar e sem cair em golpe.
+
+## O que eu faço
+- Revisão de segurança de sites e plataformas
+- Suporte de TI e Microsoft 365 (remoto)
+- Testes de QA antes do lançamento
+- Planilhas, cruzamento de dados e automação
+
+## Habilidades
+Windows · Microsoft 365 · Outlook · Teams · OneDrive ·
+Gestão de acessos e senhas · Backup e recuperação · Antivírus ·
+Prevenção a phishing · Excel · Google Planilhas · Apps Script · QA
+
+## Projetos em destaque
+- **Checklist de segurança digital** — meu checklist de cliente, em página web
+- **Controle financeiro (modelo)** — planilha com dados fictícios de exemplo
+- **Nexus Cybersecurity** — este portfólio, no ar pelo GitHub Pages
+
+## Formação
+Estudante de Engenharia Civil
+
+## Contato
+- GitHub: github.com/seu-usuario
+- Contratação com pagamento protegido: Workana e 99Freelas (busque por Nexus Cybersecurity)</code></pre>
+        </div>
+        <div class="alt" style="margin-top:16px"><b>Ordem sugerida para começar:</b> 1) cole este README no seu perfil hoje, 2) faça o checklist interativo nesta semana, 3) suba a planilha modelo, 4) só depois parta para os outros. Um projeto terminado e bem explicado vale mais que cinco começados.</div>
+      </div>
+    </section>
+
+    <!-- ================= HABILIDADES ================= -->
+    <section class="wrap" id="habilidades">
+      <div class="sec-head">
+        <span class="tag">// habilidades</span>
+        <h2>Ferramentas e áreas de atuação</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Suporte de TI</h3>
+          <div class="chips">
+            <span>Windows</span><span>Microsoft 365</span><span>Outlook</span><span>Teams</span><span>OneDrive</span><span>Atendimento a usuários</span><span>Configuração de computadores</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Segurança digital</h3>
+          <div class="chips">
+            <span>Gestão de acessos e senhas</span><span>Backup e recuperação</span><span>Antivírus</span><span>Prevenção a phishing</span><span>Revisão de segurança de sites</span><span>Boas práticas LGPD</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Dados e qualidade</h3>
+          <div class="chips">
+            <span>Excel</span><span>Google Planilhas</span><span>Apps Script</span><span>Cruzamento de dados</span><span>Testes de QA</span><span>Relatórios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="wrap" id="sobre">
+      <div class="sec-head">
+        <span class="tag">// sobre</span>
+        <h2>Quem vai cuidar do seu projeto</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p>Sou <b>Pedro Leal</b>, analista de sistemas pleno, à frente da <b>Nexus Cybersecurity</b>, com foco em <b>suporte de TI e segurança digital</b> para pequenas empresas e empreendedores.</p>
+          <p>No dia a dia, atuo com atendimento a usuários, configuração e manutenção de computadores e sistemas, organização de acessos e senhas, backup e recuperação de dados e orientação da equipe contra golpes e phishing.</p>
+          <p>Como freelancer, aplico a mesma rotina em projetos pontuais: revisões de segurança, testes de QA antes de lançamentos, suporte Microsoft 365 e organização de planilhas e dados. Meu compromisso é simples: <b>explicar tudo em português claro</b>, entregar no prazo combinado e deixar você sabendo manter o que foi feito.</p>
+          <p>Também sou estudante de <b>Engenharia Civil</b> — o que me deu o hábito de trabalhar com checklist, medida e conferência, item por item.</p>
+        </div>
+        <div class="about-side">
+          <div class="mini-fact"><span class="k">Responsável</span><p class="v">Pedro Leal</p></div>
+          <div class="mini-fact"><span class="k">Cargo</span><p class="v">Analista de Sistemas Pleno</p></div>
+          <div class="mini-fact"><span class="k">Especialidade</span><p class="v">Suporte de TI · Segurança digital</p></div>
+          <div class="mini-fact"><span class="k">Formação em andamento</span><p class="v">Engenharia Civil</p></div>
+          <div class="mini-fact"><span class="k">Atendimento</span><p class="v">Remoto, para todo o Brasil</p></div>
+          <div class="mini-fact"><span class="k">Contratação</span><p class="v">Workana · 99Freelas</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GITHUB PAGES ================= -->
+    <section class="wrap" id="publicar">
+      <div class="sec-head">
+        <span class="tag">// bastidores</span>
+        <h2>Como este site foi publicado no GitHub Pages</h2>
+        <p>Este portfólio é um único arquivo <span class="inline-code">index.html</span>, hospedado de graça no GitHub Pages. Se você quer fazer o mesmo, é assim:</p>
+      </div>
+      <div class="guide">
+        <ol>
+          <li>
+            <div>
+              <h3>Crie uma conta e um repositório no GitHub</h3>
+              <p>Em <span class="inline-code">github.com</span>, clique em <b>New repository</b>, dê um nome (por exemplo, <span class="inline-code">nexus-cybersecurity</span>) e marque o repositório como público.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Envie o arquivo index.html</h3>
+              <p>Dentro do repositório, use <b>Add file → Upload files</b> e envie este <span class="inline-code">index.html</span>. Ele precisa ficar na raiz do repositório, com esse nome exato — é ele que o navegador abre primeiro.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Ative o GitHub Pages</h3>
+              <p>No repositório, vá em <b>Settings → Pages</b>. Em “Branch”, escolha <span class="inline-code">main</span> e a pasta <span class="inline-code">/ (root)</span>, e salve.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Aguarde e abra o seu endereço</h3>
+              <p>Em 1 ou 2 minutos o site fica no ar em <span class="inline-code">https://seu-usuario.github.io/nexus-cybersecurity/</span>. Toda vez que você enviar uma nova versão do arquivo, o site atualiza sozinho.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="terminal">
+          <div class="terminal-bar">
+            <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+            <span class="t">terminal — publicar pelo Git</span>
+            <button class="copy-btn" type="button" data-copy="gitcmds">Copiar comandos</button>
+          </div>
+          <pre><code id="gitcmds"><span class="c"># dentro da pasta do seu site, uma única vez:</span>
+git init
+git add index.html
+git commit -m <span class="g">"Nexus Cybersecurity no ar"</span>
+git branch -M main
+git remote add origin https://github.com/seu-usuario/nexus-cybersecurity.git
+git push -u origin main
+
+<span class="c"># nas próximas atualizações, são só 3 comandos:</span>
+git add .
+git commit -m <span class="g">"Atualização da Nexus Cybersecurity"</span>
+git push</code></pre>
+        </div>
+
+        <div class="alt"><b>Prefere sem terminal?</b> Sem problema: o envio pelo botão <b>Upload files</b> do próprio site do GitHub (passo 2) funciona do mesmo jeito. O Git só vale a pena quando as atualizações ficam frequentes.</div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="wrap" id="faq">
+      <div class="sec-head">
+        <span class="tag">// dúvidas frequentes</span>
+        <h2>Perguntas de quem contrata pela primeira vez</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Como funciona a contratação?</summary>
+          <p class="a">Pela Workana ou pela 99Freelas. Você abre o projeto ou aceita minha proposta com escopo, prazo e preço fechados. O pagamento fica retido pela plataforma e só é liberado para mim quando você aprovar a entrega — é a sua garantia.</p>
+        </details>
+        <details>
+          <summary>Você precisa da minha senha para revisar a segurança?</summary>
+          <p class="a">Não precisa me passar sua senha pessoal. Combinamos um acesso temporário e limitado só ao que será revisado, e você pode revogá-lo assim que o trabalho terminar. Parte da revisão, inclusive, é justamente organizar esses acessos.</p>
+        </details>
+        <details>
+          <summary>Qual é o prazo médio dos projetos?</summary>
+          <p class="a">Revisões de segurança e planilhas levam de 2 a 4 dias; testes de QA, de 3 a 5 dias, dependendo do tamanho do sistema. O prazo exato é fechado na proposta, antes de começar.</p>
+        </details>
+        <details>
+          <summary>E se eu não entender nada de tecnologia?</summary>
+          <p class="a">Melhor ainda: meu trabalho é traduzir. Os relatórios são escritos em português simples, com o que está errado, por que importa e como corrigir — sem siglas jogadas sem explicação.</p>
+        </details>
+        <details>
+          <summary>Você atende presencialmente?</summary>
+          <p class="a">Meu atendimento é 100% remoto, para todo o Brasil. Suporte, revisões e testes são feitos online, com chamadas e mensagens pela plataforma.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="wrap" id="contato">
+      <div class="contact">
+        <h2>Vamos tirar seu projeto do papel?</h2>
+        <p>Me chama em uma das plataformas — a contratação é protegida e o orçamento não custa nada — ou acompanha meu trabalho no Instagram.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.99freelas.com.br" target="_blank" rel="noopener">Contratar pela 99Freelas</a>
+          <a class="btn btn-ghost" href="https://www.workana.com" target="_blank" rel="noopener">Contratar pela Workana</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/joaopedrol777" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <p class="mono">Feito com HTML + CSS · Hospedado no GitHub Pages</p>
+      <p>© 2026 Nexus Cybersecurity · Pedro Leal · Suporte de TI &amp; Segurança Digital</p>
+    </footer>
+
+    <script>
+      // Botão "Copiar comandos" da seção GitHub Pages
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = document.getElementById(btn.getAttribute("data-copy"));
+          if (!el) return;
+          var text = el.innerText;
+          var done = function () {
+            var original = btn.textContent;
+            btn.textContent = "Copiado ✓";
+            setTimeout(function () { btn.textContent = original; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* sem cópia disponível */ }
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
